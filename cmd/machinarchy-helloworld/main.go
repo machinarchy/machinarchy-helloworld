@@ -17,10 +17,14 @@ import (
 func main() {
 	addr := flag.String("addr", envOr("HTTP_ADDR", ":8080"), "HTTP listen address")
 	flag.Parse()
+	run(*addr)
+}
+
+func run(addr string) {
 
 	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
 	server := &http.Server{
-		Addr:              *addr,
+		Addr:              addr,
 		Handler:           web.NewHandler(),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
@@ -33,7 +37,7 @@ func main() {
 
 	serverErrors := make(chan error, 1)
 	go func() {
-		logger.Info("Machinarchy Hello World is online", "address", *addr)
+		logger.Info("Machinarchy Hello World is online", "address", addr)
 		serverErrors <- server.ListenAndServe()
 	}()
 

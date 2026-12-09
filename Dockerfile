@@ -1,8 +1,10 @@
 # syntax=docker/dockerfile:1
 #
-# Suggested improvement: pin both bases by digest like machinarchy-agent
-# (tag in a comment above each FROM) and let Dependabot propose updates.
-FROM --platform=$BUILDPLATFORM golang:1.27.4-bookworm AS build
+# Base images are pinned by digest (multi-arch index); the tag is in the
+# comment above each FROM. Dependabot (docker ecosystem) proposes updates.
+
+# golang:1.27.4-bookworm
+FROM --platform=$BUILDPLATFORM golang@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS build
 
 ARG TARGETOS=linux
 ARG TARGETARCH=amd64
@@ -15,7 +17,8 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
     go build -trimpath -buildvcs=false -ldflags="-s -w" \
       -o /out/machinarchy-helloworld ./cmd/machinarchy-helloworld
 
-FROM gcr.io/distroless/static-debian12:nonroot
+# gcr.io/distroless/static-debian12:nonroot
+FROM gcr.io/distroless/static-debian12@sha256:afa5c872c891853ca7fcf1f12c3edb23f7eeef36189728842dd51042ff57f7ab
 COPY --from=build /out/machinarchy-helloworld /machinarchy-helloworld
 EXPOSE 8080
 USER nonroot:nonroot
