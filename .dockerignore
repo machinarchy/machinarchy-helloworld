@@ -1,0 +1,7 @@
+# Allowlist: the build sees only what the Dockerfile copies.
+*
+!go.mod
+!cmd/
+!internal/
+**/*_test.go
+**/testdata/
