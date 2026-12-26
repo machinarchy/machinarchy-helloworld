@@ -4,7 +4,7 @@
 # comment above each FROM. Dependabot (docker ecosystem) proposes updates.
 
 # golang:1.27.5-bookworm
-FROM --platform=$BUILDPLATFORM golang@sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e AS build
+FROM --platform=$BUILDPLATFORM golang@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS build
 
 ARG TARGETOS=linux
 ARG TARGETARCH=amd64
