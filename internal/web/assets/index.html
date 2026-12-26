@@ -3,110 +3,110 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111315">
-  <meta name="description" content="Machinarchy Hello World — a small Go web application.">
-  <title>Machinarchy — Hello, Operator</title>
+  <meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f4f0" media="(prefers-color-scheme: light)">
+  <meta name="description" content="Machinarchy Hello World: a small app to test with. It shows which host answered, and which version runs there.">
+  <title>Hello from {{.Host}}</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
-  <div class="blueprint-grid" aria-hidden="true"></div>
-  <div class="page-shell">
-    <header class="topbar">
-      <a class="brand" href="/" aria-label="Machinarchy home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 48 48" role="img">
-            <path d="M7 36V12h7l10 13 10-13h7v24h-7V23L24 36 14 23v13H7Z" />
-            <path class="mark-cut" d="M19 12h10l-5 7-5-7Z" />
-          </svg>
-        </span>
-        <span class="brand-copy">
-          <span class="brand-name">MACHINARCHY</span>
-          <span class="brand-subtitle">INFRASTRUCTURE DIVISION</span>
-        </span>
-      </a>
+  <header class="top wide">
+    <a class="home" href="/"><img src="/assets/favicon.svg" alt="" width="38" height="38">Hello World</a>
+    <a class="source" href="https://github.com/machinarchy/machinarchy-helloworld">Source code</a>
+  </header>
 
-      <div class="topbar-meta">
-        <span class="environment-label">DEVELOPMENT BUILD</span>
-        <span class="topbar-divider" aria-hidden="true"></span>
-        <span class="system-status"><span class="status-dot"></span> SYSTEM ONLINE</span>
+  <main>
+    <div class="hello">
+      <svg class="crowd" viewBox="0 0 1600 128" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <g id="face"><path class="dark" d="M14.5 8h17a7.5 7.5 0 0 1 0 15h-17a7.5 7.5 0 0 1 0-15z"/><path class="lit" d="M15 15.5h.01M31 15.5h.01M23-9h.01"/></g>
+          <g id="box"><path d="M22-8h2V0h12a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10H10A10 10 0 0 1 0 24V10A10 10 0 0 1 10 0h12zM12 38h22a8 8 0 0 1 8 8v50H4V46a8 8 0 0 1 8-8z"/><use href="#face"/></g>
+          <g id="round"><path d="M22-8h2V0h5a17 17 0 0 1 16.5 11h1.5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-1.5A17 17 0 0 1 29 34H17A17 17 0 0 1 .5 23H-1a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3H.5A17 17 0 0 1 17 0h5zM14 38h18a10 10 0 0 1 10 10v48H4V48a10 10 0 0 1 10-10z"/><use href="#face"/></g>
+          <g id="waves"><use href="#box"/><path class="arm" d="M41 50 59 14"/></g>
+        </defs>
+        <use href="#round" x="8" y="86"/><use href="#box" x="90" y="82"/><use href="#round" x="158" y="82"/><use href="#round" x="240" y="91"/><use href="#waves" x="308" y="91"/>
+        <use href="#round" x="414" y="91"/><use href="#box" x="496" y="96"/><use href="#box" x="570" y="86"/><use href="#box" x="662" y="96"/><use href="#waves" x="730" y="91"/>
+        <use href="#round" x="812" y="82"/><use href="#round" x="880" y="91"/><use href="#waves" x="962" y="91"/><use href="#box" x="1044" y="96"/><use href="#waves" x="1136" y="82"/>
+        <use href="#round" x="1242" y="82"/><use href="#box" x="1310" y="91"/><use href="#round" x="1392" y="86"/><use href="#round" x="1484" y="96"/><use href="#box" x="1566" y="86"/>
+      </svg>
+
+      <div class="stage wide">
+        <div class="bubble">
+          <h1>Hello from <span class="host{{if gt (len .Host) 18}} long{{end}}">{{.Host}}</span></h1>
+          <p>You can read this, so the app is running and your browser can reach it.</p>
+          <a class="button" href="/">Say hello again</a>
+        </div>
+
+        <!-- Rivet, from docs/brand/components in the main repository -->
+        <svg class="rivet" viewBox="-14 66 176 190" role="img" aria-label="Rivet, the Machinarchy robot, stands on a server and waves">
+          <rect class="iron edge" x="-8" y="210" width="164" height="44" rx="6"/>
+          <path class="dark" d="M0 218h148v12H0zM0 235h148v12H0z"/>
+          <path class="slots" d="M8 224h74M8 241h74"/>
+          <path class="led" d="M124 241h.01M136 241h.01"/>
+          <path class="led busy" d="M136 224h.01"/>
+          <path class="iron" d="M57 192h4a5 5 0 0 1 5 5v13H52v-13a5 5 0 0 1 5-5zM87 192h4a5 5 0 0 1 5 5v13H82v-13a5 5 0 0 1 5-5z"/>
+          <path class="limb" d="M46 146 28 159"/>
+          <circle class="hand" cx="28" cy="159" r="7.5"/>
+          <g class="wave">
+            <path class="limb" d="M102 142 126 112"/>
+            <circle class="hand" cx="126" cy="112" r="7.5"/>
+          </g>
+          <rect class="iron edge" x="44" y="132" width="60" height="62" rx="16"/>
+          <rect class="dark" x="60" y="148" width="28" height="18" rx="5"/>
+          <circle class="ember" cx="68" cy="157" r="3"/>
+          <circle class="ok" cx="80" cy="157" r="3"/>
+          <path class="rust" d="M50 178q3 8 13 9.5"/>
+          <path class="neck" d="M74 82V96"/>
+          <circle class="ember" cx="74" cy="80" r="5"/>
+          <rect class="iron edge" x="38" y="94" width="72" height="44" rx="18"/>
+          <path class="rust" d="M93 96.6q9 1.4 12.6 8.4"/>
+          <rect class="dark" x="46" y="104" width="56" height="22" rx="11"/>
+          <g class="eyes">
+            <circle class="ember" cx="62" cy="115" r="6"/>
+            <circle class="ember" cx="86" cy="115" r="6"/>
+            <circle class="shine" cx="64" cy="113" r="1.8"/>
+            <circle class="shine" cx="88" cy="113" r="1.8"/>
+          </g>
+          <path class="smile" d="M68 131q6 3.4 12 0"/>
+          <circle class="hand" cx="47" cy="131" r="2.3"/>
+          <circle class="spot" cx="101" cy="131" r="2.4"/>
+        </svg>
       </div>
-    </header>
+    </div>
 
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> INITIALIZATION COMPLETE <span class="eyebrow-code">MCH // 0001</span></p>
-          <h1 id="hero-title">HELLO,<br><span>OPERATOR.</span></h1>
-          <p class="hero-description">The machines are standing by.<br>Every great system starts with a single signal.</p>
-          <div class="hero-actions">
-            <span class="status-chip"><span class="status-chip-dot"></span> ALL SYSTEMS NOMINAL</span>
-            <span class="build-label">GO WEB APPLICATION <span class="build-separator">/</span> HELLO WORLD</span>
-          </div>
+    <section class="wide" aria-labelledby="copy">
+      <h2 id="copy">About this copy</h2>
+      <dl class="facts">
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5V4h7.5l9.5 9.5-7.5 7.5z"/><circle cx="7.8" cy="8.2" r="1.1"/></svg>Version</dt>
+          <dd>{{.Version}}</dd>
+          <dd class="note">Built with {{.Go}}</dd>
         </div>
-
-        <div class="hero-art" aria-label="Abstract industrial Machinarchy insignia">
-          <div class="art-orbit orbit-one"></div>
-          <div class="art-orbit orbit-two"></div>
-          <div class="art-crosshair crosshair-top"></div>
-          <div class="art-crosshair crosshair-bottom"></div>
-          <div class="art-emblem">
-            <svg viewBox="0 0 220 220" aria-hidden="true">
-              <path class="emblem-outer" d="M110 10 197 60v100l-87 50-87-50V60L110 10Z" />
-              <path class="emblem-inner" d="M110 32 178 71v78l-68 39-68-39V71l68-39Z" />
-              <path class="emblem-letter" d="M62 151V76h19l29 39 29-39h19v75h-20v-43l-28 37-28-37v43H62Z" />
-              <path class="emblem-accent" d="m98 76 12-16 12 16-12 16-12-16Z" />
-            </svg>
-          </div>
-          <span class="art-coordinate coordinate-a">51°30'26.4"N</span>
-          <span class="art-coordinate coordinate-b">NODE / 001</span>
-          <span class="art-stamp">MCH<br>EST. 20XX</span>
-          <span class="art-caption">THE MACHINE AUTHORITY</span>
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3zM12 7.6V12l3 2.2"/></svg>Running for</dt>
+          <dd>{{.Running}}</dd>
+          <dd class="note">Since <time datetime="{{.Stamp}}">{{.Started}} UTC</time></dd>
         </div>
-      </section>
-
-      <section class="signal-panel" aria-label="Application status">
-        <div class="panel-heading">
-          <span class="panel-index">01</span>
-          <span class="panel-title">SYSTEM TELEMETRY</span>
-          <span class="panel-rule"></span>
-          <span class="panel-live"><span class="status-dot"></span> LIVE</span>
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h15l3 3v4H3zM3 13.5h18V21H6l-3-3z"/></svg>System</dt>
+          <dd>{{.System}}</dd>
+          <dd class="note">Operating system and processor</dd>
         </div>
-        <div class="telemetry-grid">
-          <div class="telemetry-item">
-            <span class="telemetry-label">APPLICATION</span>
-            <span class="telemetry-value">HELLO WORLD</span>
-            <span class="telemetry-note">First contact established</span>
-          </div>
-          <div class="telemetry-item">
-            <span class="telemetry-label">RUNTIME</span>
-            <span class="telemetry-value telemetry-highlight">GO</span>
-            <span class="telemetry-note">Standard library only</span>
-          </div>
-          <div class="telemetry-item">
-            <span class="telemetry-label">INTERFACE</span>
-            <span class="telemetry-value">WEB / HTTP</span>
-            <span class="telemetry-note">Listening for signals</span>
-          </div>
-          <div class="telemetry-item telemetry-health">
-            <span class="telemetry-label">HEALTH CHECK</span>
-            <span class="telemetry-value health-value"><span class="status-dot"></span> OPERATIONAL</span>
-            <span class="telemetry-note">GET /healthz</span>
-          </div>
+        <div>
+          <dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v7l-8 8-8-8V6zM8.7 11.4l2.4 2.4 4.3-4.8"/></svg>Health check</dt>
+          <dd class="fine">ok</dd>
+          <dd class="note"><a href="/healthz">GET /healthz</a></dd>
         </div>
-      </section>
+      </dl>
+    </section>
+  </main>
 
-      <section class="message-strip" aria-label="Machinarchy motto">
-        <div class="message-mark" aria-hidden="true">//</div>
-        <p>BRINGING ORDER TO MACHINES, <span>ONE HOST AT A TIME.</span></p>
-        <span class="message-code">END OF TRANSMISSION <span class="message-square"></span></span>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <span>© MACHINARCHY <span class="footer-year">/</span> HELLO WORLD PROJECT</span>
-      <span class="footer-center">THE MACHINES HAVE ORGANIZED.</span>
-      <span class="footer-version">BUILD 0001 <span class="footer-separator">·</span> GO</span>
-    </footer>
-  </div>
+  <footer class="wide">
+    <p>A small app to test <a href="https://github.com/machinarchy/machinarchy">Machinarchy</a> with.</p>
+    <p class="motto">The machines have organized. They still ask first.</p>
+  </footer>
 </body>
 </html>

@@ -4,6 +4,7 @@ APP_NAME := machinarchy-helloworld
 BIN_DIR ?= bin
 BINARY := $(BIN_DIR)/$(APP_NAME)
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
+LDFLAGS := -X main.version=$(VERSION)
 
 .PHONY: help run build fmt fmt-check tidy-check vet test test-race coverage lint vuln check docker-build clean
 
@@ -11,11 +12,11 @@ help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*##"}; /^[a-zA-Z0-9_-]+:.*##/ {printf "%-14s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 run: ## Run the server
-	$(GO) run ./cmd/$(APP_NAME)
+	$(GO) run -ldflags="$(LDFLAGS)" ./cmd/$(APP_NAME)
 
 build: ## Build the binary
 	@mkdir -p $(BIN_DIR)
-	$(GO) build -trimpath -buildvcs=false -ldflags="-s -w" -o $(BINARY) ./cmd/$(APP_NAME)
+	$(GO) build -trimpath -buildvcs=false -ldflags="-s -w $(LDFLAGS)" -o $(BINARY) ./cmd/$(APP_NAME)
 
 fmt: ## Format Go sources
 	$(GO) fmt ./...
@@ -48,7 +49,7 @@ vuln: ## Run govulncheck
 check: fmt-check tidy-check vet test-race lint build ## Run all local quality checks
 
 docker-build: ## Build the container image
-	docker build -t $(APP_NAME):$(VERSION) .
+	docker build --build-arg VERSION=$(VERSION) -t $(APP_NAME):$(VERSION) .
 
 clean: ## Remove build and test artifacts
 	rm -rf $(BIN_DIR) dist coverage.out coverage.html
