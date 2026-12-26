@@ -14,6 +14,9 @@ import (
 	"github.com/machinarchy/machinarchy-helloworld/internal/web"
 )
 
+// version is set when the app is built: see VERSION in the Makefile.
+var version = "dev"
+
 func main() {
 	addr := flag.String("addr", envOr("HTTP_ADDR", ":8080"), "HTTP listen address")
 	flag.Parse()
@@ -21,11 +24,16 @@ func main() {
 }
 
 func run(addr string) {
-
 	logger := slog.New(slog.NewTextHandler(os.Stdout, nil))
+	host, err := os.Hostname()
+	if err != nil {
+		logger.Warn("the host has no name", "error", err)
+		host = "an unnamed host"
+	}
+
 	server := &http.Server{
 		Addr:              addr,
-		Handler:           web.NewHandler(),
+		Handler:           web.NewHandler(web.App{Host: host, Version: version, Started: time.Now()}),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      15 * time.Second,
@@ -37,7 +45,7 @@ func run(addr string) {
 
 	serverErrors := make(chan error, 1)
 	go func() {
-		logger.Info("Machinarchy Hello World is online", "address", addr)
+		logger.Info("Machinarchy Hello World is online", "address", addr, "version", version)
 		serverErrors <- server.ListenAndServe()
 	}()
 

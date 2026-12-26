@@ -1,50 +1,79 @@
 # Machinarchy Hello World
 
-A tiny Go web application with a Machinarchy-inspired industrial interface. It is intentionally just a Hello World website: no command execution, no database, no frontend framework, and no third-party Go dependencies.
+<picture>
+  <source srcset="docs/page-light.png" media="(prefers-color-scheme: light)">
+  <img src="docs/page-dark.png" width="1280" alt="The page: Rivet the robot waves and says &quot;Hello from edge-kyiv-01&quot;. Below it are the version, how long the app runs, the system and the health check.">
+</picture>
 
-## Run locally
+A small web app to test [Machinarchy](https://github.com/machinarchy/machinarchy) with. Put it on a host and open the page: it says which host answered and which version runs there.
+
+It is one Go program with the page inside. It uses the standard library only, has no database and no JavaScript, and never runs a command.
+
+## What the page tells you
+
+| On the page | What you learn in a test |
+|---|---|
+| **Hello from** and the host name | Which host answered. Behind a load balancer, press **Say hello again**: another host may answer. |
+| **Version** | Whether the new version arrived. |
+| **Running for** | Whether the app was restarted, and when. |
+| **System** | Whether the right program is on the host, for example `linux/amd64` or `linux/arm64`. |
+| **Health check** | The address to check from outside: `GET /healthz`. |
+
+Everyone who can open the page sees the host name and the version. Don't put it on the open internet if those are private.
+
+## Run it
 
 Requires Go 1.27 or newer.
 
 ```bash
-go run ./cmd/machinarchy-helloworld
+make run
 ```
 
 Open <http://localhost:8080>.
 
-The server listens on `:8080` by default. Set `HTTP_ADDR` or pass `-addr` to change it:
+The app listens on `:8080`. Set `HTTP_ADDR` or pass `-addr` to change it:
 
 ```bash
-HTTP_ADDR=127.0.0.1:9090 go run ./cmd/machinarchy-helloworld
+HTTP_ADDR=127.0.0.1:9090 make run
 # or
 go run ./cmd/machinarchy-helloworld -addr 127.0.0.1:9090
 ```
 
-## Endpoints
+## Build it for a host
 
-| Method | Path | Description |
+`make build` writes one file, `bin/machinarchy-helloworld`. Copy it to the host and start it; it needs nothing else.
+
+```bash
+GOOS=linux GOARCH=amd64 make build                  # for a Linux host, from any computer
+GOOS=linux GOARCH=amd64 make build VERSION=v0.2.0   # with a version of your choice
+```
+
+Without `VERSION`, the version comes from Git. Build it twice with two versions to watch a change arrive on the page.
+
+With Docker:
+
+```bash
+make docker-build VERSION=v0.2.0
+docker run --rm -p 8080:8080 machinarchy-helloworld:v0.2.0
+```
+
+## Addresses
+
+| Method | Path | What it returns |
 |---|---|---|
-| `GET` | `/` | Machinarchy Hello World page |
-| `GET` | `/assets/styles.css` | Embedded stylesheet |
-| `GET` | `/healthz` | JSON health check |
+| `GET` | `/` | The page |
+| `GET` | `/healthz` | `{"service":"machinarchy-helloworld","status":"ok"}` |
+| `GET` | `/assets/…` | The stylesheet, the icon and the fonts of the page |
 
 ## Development
 
 ```bash
 make help    # list targets
-make run
 make check   # fmt, tidy, vet, race tests, lint, build
 ```
 
-The HTML and CSS are embedded into the Go binary, so the application can run without a separate assets directory at deployment time.
+The page is `internal/web/assets/index.html` and `styles.css`. Both are inside the program, so build it again after a change.
 
-## Docker
+## The look
 
-```bash
-docker build -t machinarchy-helloworld .
-docker run --rm -p 8080:8080 machinarchy-helloworld
-```
-
-## Visual direction
-
-The UI follows the supplied Machinarchy identity: machine black, burnt steel, oxide rust, industrial orange and aged ivory; restrained industrial markings; technical typography; subtle CRT/blueprint texture; and a clean, readable product interface. It uses no remote fonts, images or JavaScript.
+Colours, fonts and Rivet the robot are Machinarchy's, from [`docs/brand`](https://github.com/machinarchy/machinarchy/tree/main/docs/brand) in the main repository. The page is dark or light, like your system. It loads nothing from other servers: the fonts are inside the program, under the [SIL Open Font License](internal/web/assets/fonts/LICENSE.txt).

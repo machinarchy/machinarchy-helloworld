@@ -10,7 +10,9 @@ include real credentials or private keys.
 
 ## Security expectations
 
-- The application serves a static embedded page and a small health endpoint.
+- The application serves one embedded page and a small health endpoint.
+- The page shows the host name, the version, the system and the start time to
+  everyone who can open it.
 - It does not execute user input, invoke a shell, or connect to external
   services.
 - Responses carry a strict Content-Security-Policy and related hardening
